@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江戸川双六</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="江戸川双六 ｜ 江戸川区のリアル地図で遊ぶスマホすごろく">
+<meta property="og:description" content="江戸川区の本物の地図をサイコロで進むスマホすごろく！CPU対戦とQRコードで最大4人プレイ。乗り物で加速、江戸川クイズ・金魚すくい・江戸川競艇のミニゲームも。目的地に先着してお金を一番稼いだ人が勝ち！">
+<meta property="og:image" content="https://shulavan.github.io/img/sugoroku.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#e2e8f0;font:700 15px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;text-align:center}a{color:#fbbf24}</style>
+<script>
+/* 【v1.8.1】江戸川双六の短いシェアURLの入口：/s/?f=場所ID（施設）・?e=イベント・?d=日記・?g=緑道・?m=マルチプレイ散歩
+   受け取った値を、江戸川双六（games/sugoroku.html）のいつものURLに直して移ります（外部の短縮サービスは使いません） */
+(function(){
+  var MAP = { f:'f', e:'ev', d:'post', g:'gw', m:'sampo' };
+  var to = '../games/sugoroku.html', q = null;
+  try{ q = new URLSearchParams(location.search); }catch(e){}
+  var h = (location.hash || '').replace(/^#/, ''), hm = /^([fedgm])\.(.+)$/.exec(h);   // #f.xxxxxxxx の形にも対応
+  for(var k in MAP){
+    var v = q && q.get(k);
+    if(!v && hm && hm[1] === k) v = decodeURIComponent(hm[2]);
+    if(v){ to += '?' + MAP[k] + '=' + encodeURIComponent(v); break; }
+  }
+  window.__EDO_SHORT_TO = to;
+  if(!window.__EDO_SHORT_TEST) location.replace(to);
+})();
+</script>
+</head>
+<body><p>江戸川双六を開いています…<br><a id="go" href="../games/sugoroku.html">開かないときはこちら</a></p>
+<script>try{ document.getElementById('go').href = window.__EDO_SHORT_TO; }catch(e){}</script>
+</body>
+</html>
